@@ -245,6 +245,120 @@ nav .on {color:var(--main)}
   font-size:13px;
   font-weight:bold;
 }
+
+
+/* CRYPTO SIGNALS PRO — PROFESSIONAL RESPONSIVE DESIGN REFRESH */
+:root{
+  --bg:#f4f7fc;--card:#ffffff;--text:#152238;--soft:#687991;
+  --line:#e5ebf4;--green:#0f9f75;--red:#e05260;--yellow:#b7791f;
+  --main:#5265e8;--shadow:0 12px 34px rgba(24,39,75,.07);
+}
+.dark{
+  --bg:#080f1c;--card:#111c2d;--text:#edf3ff;--soft:#9aabc4;
+  --line:#26364d;--green:#34d399;--red:#fb7185;--yellow:#fbbf24;
+  --shadow:0 14px 38px rgba(0,0,0,.22);
+}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(82,101,232,.11),transparent 45%),var(--bg);color:var(--text);letter-spacing:.01em;transition:background .2s,color .2s}
+.app{max-width:1120px;margin:0 auto;padding-bottom:24px}
+header{position:relative;overflow:hidden;margin:0 -14px 20px;padding:30px 24px 28px;border-radius:0 0 28px 28px;background:linear-gradient(118deg,#142c57 0%,#344fc5 52%,#7451c8 100%);box-shadow:0 16px 36px rgba(42,61,150,.22)}
+header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff26;border-radius:50%;right:-55px;top:-105px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08;pointer-events:none}
+header h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.04em;margin:4px 0 8px}
+header div{font-size:13px;color:#e0e7ff;position:relative;z-index:1}
+header button{position:relative;z-index:2;float:right;border:1px solid #ffffff45;background:#ffffff18;backdrop-filter:blur(10px);border-radius:12px;padding:10px 14px;font-weight:700}
+.card,.settings-card{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:20px;margin:16px 0;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,background .2s}
+.card h2,.settings-card h2{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+.coin{padding:14px 8px;border-radius:12px;border-bottom:1px solid var(--line);transition:background .15s}
+.coin:active{background:rgba(82,101,232,.08)}
+.logo{width:40px;height:40px;background:rgba(82,101,232,.12);color:var(--main)}
+input,select{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:13px 14px;outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 15%,transparent)}
+.btn{border-radius:12px;padding:13px 16px;background:linear-gradient(135deg,var(--main),#7955d9);box-shadow:0 7px 16px color-mix(in srgb,var(--main) 22%,transparent);transition:transform .15s,filter .15s}
+.btn:active{transform:translateY(1px);filter:brightness(.96)}
+.tf button{border-radius:11px;font-weight:700}
+.tf .on{background:var(--main);border-color:var(--main)}
+#price{font-size:clamp(29px,6vw,38px);letter-spacing:-.045em}
+#signal{letter-spacing:-.035em}
+#chart{height:340px;border-radius:14px;overflow:hidden}
+.grid{gap:14px}
+table{border-spacing:0;border-radius:12px;overflow:hidden}
+th{color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+td,th{padding:12px 8px}
+.settings-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.settings-row label{margin-bottom:7px}
+.settings-card .btn{margin-top:10px}
+.settings-status{padding:8px 0;font-weight:600}
+nav{left:50%;transform:translateX(-50%);bottom:12px;width:min(900px,calc(100% - 24px));border:1px solid var(--line);border-radius:18px;padding:5px 7px 7px;box-shadow:0 12px 35px rgba(15,23,42,.18);backdrop-filter:blur(18px);background:color-mix(in srgb,var(--card) 92%,transparent)}
+nav button{border-radius:12px;min-width:68px;padding:12px 5px;font-size:12px;transition:background .15s,color .15s}
+nav button.on{background:color-mix(in srgb,var(--main) 12%,transparent);color:var(--main)}
+#loginGate{overflow:auto;background:radial-gradient(circle at 15% 15%,#3049a9 0,transparent 34%),radial-gradient(circle at 90% 85%,#593a9d 0,transparent 34%),linear-gradient(135deg,#071326,#101d35 58%,#11152c);}
+#loginGate:before,#loginGate:after{content:"";position:fixed;border:1px solid #ffffff16;border-radius:50%;pointer-events:none}
+#loginGate:before{width:390px;height:390px;top:-190px;right:-120px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+#loginGate:after{width:300px;height:300px;bottom:-180px;left:-100px;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff05}
+.login-card{position:relative;z-index:1;max-width:430px;padding:34px 30px 26px;border:1px solid #ffffff24;border-radius:25px;text-align:left;background:linear-gradient(145deg,rgba(26,43,72,.97),rgba(15,27,48,.97));box-shadow:0 28px 80px rgba(0,0,0,.4);backdrop-filter:blur(18px)}
+/* Removed duplicate pseudo-element logo; the single .login-mark is the login logo. */
+.login-card h2{text-align:center;font-size:22px;letter-spacing:.025em;color:#fff;margin:0 0 8px}
+.login-card>p:first-of-type{text-align:center;color:#aebdd4;margin:0 0 24px;font-size:13px}
+.login-card input{display:block;width:100%;padding:14px 15px;margin:10px 0;border:1px solid #3c506e;border-radius:12px;background:#0d1a2d;color:#f8fafc;font-size:15px}
+.login-card input::placeholder{color:#8294af}
+.login-card input:focus{border-color:#8291ff;box-shadow:0 0 0 3px #7184ff24}
+.login-card button{width:100%;padding:14px;margin-top:10px;border-radius:12px;background:linear-gradient(135deg,#6378ff,#8059dc);color:white;font-size:13px;font-weight:800;letter-spacing:.04em;box-shadow:0 8px 20px #5265e83d}
+.login-card #registerButton{background:#233754;border:1px solid #405878;box-shadow:none;color:#e6eeff}
+.login-card #resetButton,.login-card #resendVerifyButton{background:transparent;border:1px solid #40516d;color:#b9c8e1;box-shadow:none;font-size:11px;padding:11px}
+#loginMessage{min-height:18px;text-align:center;color:#7ce6bd;margin:12px 0}
+.owner{text-align:center;border-top:1px solid #ffffff18;padding-top:18px;margin-top:20px;color:#9eafff;font-size:11px;line-height:1.8;letter-spacing:.06em}
+footer{opacity:.8}
+@media(min-width:700px){
+  body{padding-left:24px;padding-right:24px}
+  header{margin-left:-24px;margin-right:-24px;padding-left:max(32px,calc((100vw - 1070px)/2));padding-right:max(32px,calc((100vw - 1070px)/2))}
+  #home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+  #home .card:first-child{grid-column:1/-1}
+  #coins .card,#detail .card,#practice .card,#compare .card,#settings .settings-card,#admin .card{padding:24px}
+  #chart{height:420px}
+}
+@media(max-width:520px){
+  body{padding-left:10px;padding-right:10px;padding-bottom:92px}
+  header{margin-left:-10px;margin-right:-10px;padding:24px 16px 23px}
+  .card,.settings-card{padding:16px;border-radius:17px;margin:12px 0}
+  nav{bottom:7px;width:calc(100% - 14px);overflow-x:auto}
+  nav button{min-width:58px;font-size:10px;padding:11px 3px}
+  .login-card{padding:27px 21px;border-radius:22px}
+  #chart{height:290px}
+}
+
+/* Refined authentication experience */
+#loginGate{overflow-y:auto;background:radial-gradient(ellipse at 15% 10%,#263d83 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#442c79 0,transparent 40%),linear-gradient(145deg,#071326,#101b31 58%,#0a1222)}
+.login-card{max-width:440px;padding:30px 28px 22px;border:1px solid #ffffff20;border-radius:26px;text-align:left;background:linear-gradient(150deg,rgba(24,39,65,.97),rgba(12,23,41,.98));box-shadow:0 28px 90px #0008;backdrop-filter:blur(18px)}
+.login-mark{width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#647cff,#9865e9);font-weight:900;font-size:21px;box-shadow:0 10px 30px #647cff55}.login-mark span{color:#a8f3dc}
+.login-kicker{text-align:center;color:#91a8d0;font-size:10px;font-weight:800;letter-spacing:.2em;margin-bottom:8px}
+.login-card h2{text-align:center;color:#fff;font-size:25px;margin:0 0 7px}.login-card>p:not(#loginMessage){text-align:center;color:#aab9d0;font-size:13px;margin:0 0 22px}
+.login-card label{display:block;color:#d4def0;text-align:left;font-size:12px;font-weight:700;margin:13px 0 6px}
+.login-card input{display:block;width:100%;padding:14px 15px;margin:0;border:1px solid #3b4e6b;border-radius:12px;background:#0b1729;color:#fff;font-size:15px;outline:none}
+.login-card input:focus{border-color:#8294ff;box-shadow:0 0 0 3px #7184ff26}.login-card input::placeholder{color:#71839e}
+.login-card button{width:100%;padding:13px 14px;margin-top:11px;border-radius:12px;font-weight:800;letter-spacing:.02em;cursor:pointer}
+.login-card .auth-primary{border:0;background:linear-gradient(110deg,#617cff,#8a5de0);color:white;box-shadow:0 9px 22px #5265e83d}
+.login-card .auth-secondary{border:1px solid #465a7b;background:#223653;color:#e6edff}
+.login-card .auth-link{border:0;background:transparent;color:#aebfff;font-size:12px;padding:8px;margin-top:7px;box-shadow:none}
+.auth-divider{display:flex;align-items:center;gap:10px;color:#8294af;font-size:11px;margin:16px 0 2px}.auth-divider:before,.auth-divider:after{content:'';height:1px;background:#34445e;flex:1}
+.verify-box{margin-top:18px;padding:14px;border:1px solid #3b4d69;border-radius:14px;background:#ffffff08}.verify-box b{font-size:12px;color:#e5edff}.verify-box p,.reset-note{font-size:12px;line-height:1.55;color:#9fb0ca;margin:6px 0 2px}
+#loginMessage{min-height:20px;text-align:center;color:#8ff0c8;margin:12px 0 0}.owner{text-align:center;color:#8294af;font-size:10px;line-height:1.8;margin-top:20px}
+#candle{line-height:1.65}.candle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.candle-metric{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.candle-metric small{display:block}.candle-metric b{display:block;margin-top:3px}
+@media(max-width:420px){.login-card{padding:25px 19px;border-radius:22px}.login-card h2{font-size:22px}}
+
+
+
+/* Community feedback carousel */
+.reviews-wrap{overflow:hidden;position:relative;margin-top:12px}
+.reviews-track{display:flex;gap:12px;width:max-content;animation:review-scroll 34s linear infinite;padding:3px 2px 10px}
+.reviews-wrap:hover .reviews-track,.reviews-wrap:focus-within .reviews-track{animation-play-state:paused}
+.review-card{width:245px;max-width:75vw;background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:14px;white-space:normal}
+.review-top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.review-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;font-weight:700}
+.review-stars{color:#d69e19;letter-spacing:2px;font-size:13px}
+.review-tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);border:1px solid var(--line);padding:3px 6px;border-radius:20px}
+@keyframes review-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.reviews-track{animation:none;flex-wrap:wrap;width:auto}}
+
 </style>
 </head>
 
@@ -252,19 +366,48 @@ nav .on {color:var(--main)}
 
 <div id="loginGate">
   <div class="login-card">
-    <h2>CRYPTO SIGNALS PRO</h2>
-    <p>Sign in or create your account</p>
-    <input id="loginName" placeholder="Your name">
-    <input id="loginEmail" type="email" placeholder="Email address">
-    <input id="loginPassword" type="password" placeholder="Password">
-    <button id="loginButton">LOGIN</button>
-    <button id="registerButton">CREATE ACCOUNT</button>
-    <button id="resetButton">FORGOT PASSWORD?</button>
-    <p id="loginMessage"></p>
-    <div class="owner">
-      CREATED BY BARAKAT ZURMAT KHAN
-      <br>© 2026 Crypto Signals Pro
+    <div class="login-mark">CS<span>+</span></div>
+    <div class="login-kicker">MARKET INTELLIGENCE</div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p id="authSubtitle">Sign in to explore the crypto research dashboard.</p>
+    <div id="loginPanel">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password">
+      <button id="loginButton" class="auth-primary">Sign in</button>
+      <button id="resetButton" class="auth-link">Forgot password?</button>
+      <div class="auth-divider"><span>New to Crypto Signals Pro?</span></div>
+      <button id="showRegisterButton" class="auth-secondary">Create an account</button>
     </div>
+    <div id="registerPanel" hidden>
+      <label for="loginName">Full name</label>
+      <input id="loginName" autocomplete="name" placeholder="Your name">
+      <label for="registerEmail">Email address</label>
+      <input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="registerPassword">Create password</label>
+      <input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+      <button id="registerButton" class="auth-primary">Create account & send verification</button>
+      <div class="verify-box" role="note" aria-label="Email verification instructions">
+        <b>Check your email to verify your account</b>
+        <p>After creating your account, open the verification email we send you and follow its link. If you don't see it in your inbox, check your Spam or Junk folder too.</p>
+      </div>
+      <div class="verify-box">
+        <b>Didn't receive the verification email?</b>
+        <p>Enter the same email and password above, then request another verification email.</p>
+        <button id="resendVerifyButton" class="auth-secondary">Resend verification email</button>
+      </div>
+      <button id="showLoginButton" class="auth-link">Back to sign in</button>
+    </div>
+    <div id="resetPanel" hidden>
+      <p class="reset-note">Enter the email address on your account. We'll send you a secure password-reset link.</p>
+      <label for="resetEmail">Email address</label>
+      <input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <button id="sendResetButton" class="auth-primary">Send reset link</button>
+      <button id="backLoginFromReset" class="auth-link">Back to sign in</button>
+    </div>
+    <p id="loginMessage" role="status" aria-live="polite"></p>
+    <div class="owner">CREATED BY BARAKAT ZURMAT KHAN<br>© 2027 Crypto Signals Pro</div>
   </div>
 </div>
 
@@ -300,6 +443,25 @@ nav .on {color:var(--main)}
     <div id="blueUp"></div>
     <h2 class="red">Below 50-day average</h2>
     <div id="blueDown"></div>
+  </div>
+  <div class="card" aria-label="Community feedback examples">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div>
+        <h2>Community feedback</h2>
+        <div class="muted">A preview of the kind of feedback this community section can display.</div>
+      </div>
+      <span class="review-tag">Demo examples</span>
+    </div>
+    <div class="reviews-wrap" aria-label="Automatically scrolling sample feedback">
+      <div class="reviews-track">
+        <article class="review-card"><div class="review-top"><div class="review-avatar">M</div><div><strong>Market learner</strong><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div></div></div><p class="muted">“The market overview makes it easier to follow price movements and learn the basics.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">A</div><div><strong>App explorer</strong><div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div></div></div><p class="muted">“I like having charts and educational indicators together in one place.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">S</div><div><strong>Crypto student</strong><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div></div></div><p class="muted">“A useful layout for exploring public market information and practicing analysis.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">M</div><div><strong>Market learner</strong><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div></div></div><p class="muted">“The market overview makes it easier to follow price movements and learn the basics.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">A</div><div><strong>App explorer</strong><div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div></div></div><p class="muted">“I like having charts and educational indicators together in one place.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">S</div><div><strong>Crypto student</strong><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div></div></div><p class="muted">“A useful layout for exploring public market information and practicing analysis.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -388,7 +550,15 @@ nav .on {color:var(--main)}
     <div class="grid" id="account"></div>
   </div>
   <div class="card">
-    <h2>Open trades</h2>
+    <h2>Open practice trades</h2>
+    <label class="muted" for="practiceStopLoss">Automatic practice stop-loss</label>
+    <select id="practiceStopLoss">
+      <option value="2">2% below entry</option>
+      <option value="5">5% below entry</option>
+      <option value="10">10% below entry</option>
+      <option value="15">15% below entry</option>
+    </select>
+    <p class="muted">Simulation only. The app checks prices when its market refresh runs; this is not a real order or guaranteed execution.</p>
     <div id="open"></div>
   </div>
   <div class="card">
@@ -567,7 +737,6 @@ nav .on {color:var(--main)}
 
 <script>
 /* FIREBASE AUTHENTICATION */
-
 (function(){
   const firebaseConfig = {
     apiKey:"AIzaSyDU88OKANcGZyn2HijlbIrTJniXfqXm0pA",
@@ -577,90 +746,77 @@ nav .on {color:var(--main)}
     messagingSenderId:"1042459852717",
     appId:"1:1042459852717:web:0aedd9c3e54c5948ba2b24"
   };
-
-  const gate=document.getElementById("loginGate");
-  const message=document.getElementById("loginMessage");
+  const $=id=>document.getElementById(id);
+  const gate=$("loginGate"), message=$("loginMessage");
   const say=t=>message.textContent=t;
-
-  try {
+  const emailOK=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  function showAuth(which){
+    $("loginPanel").hidden=which!=="login";
+    $("registerPanel").hidden=which!=="register";
+    $("resetPanel").hidden=which!=="reset";
+    $("authTitle").textContent=which==="register"?"Create your account":which==="reset"?"Reset your password":"Welcome back";
+    $("authSubtitle").textContent=which==="register"?"Create an account and verify your email.":which==="reset"?"We'll email you a secure reset link.":"Sign in to explore the crypto research dashboard.";
+    say("");
+  }
+  try{
     if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-
-    const auth=firebase.auth();
-    window.accountAuth=auth;
-
-    document.getElementById("loginButton").onclick=async()=>{
-      try {
-        say("Signing in...");
-        const result=await auth.signInWithEmailAndPassword(
-          document.getElementById("loginEmail").value.trim(),
-          document.getElementById("loginPassword").value
-        );
+    const auth=firebase.auth(); window.accountAuth=auth;
+    $("showRegisterButton").onclick=()=>showAuth("register");
+    $("showLoginButton").onclick=()=>showAuth("login");
+    $("backLoginFromReset").onclick=()=>showAuth("login");
+    $("resetButton").onclick=()=>{
+      $("resetEmail").value=$("loginEmail").value.trim();
+      showAuth("reset");
+    };
+    $("loginButton").onclick=async()=>{
+      const email=$("loginEmail").value.trim(), password=$("loginPassword").value;
+      if(!emailOK(email)||!password){say("Enter a valid email address and your password.");return;}
+      try{
+        say("Signing in..."); const result=await auth.signInWithEmailAndPassword(email,password);
         await result.user.reload();
-
-        if(!result.user.emailVerified){
-          await auth.signOut();
-          say("Please verify your email before logging in.");
-          return;
-        }
-        say("Login successful!");
-      } catch(e){say(e.message)}
+        if(!result.user.emailVerified){await auth.signOut();say("Your email is not verified yet. Open Create an account and use Resend verification email.");return;}
+        say("Signed in successfully.");
+      }catch(e){say(e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message);}
     };
-
-    document.getElementById("registerButton").onclick=async()=>{
-      try {
-        const name=document.getElementById("loginName").value.trim();
-        const email=document.getElementById("loginEmail").value.trim();
-        const password=document.getElementById("loginPassword").value;
-
-        if(!name||!email||password.length<6){
-          say("Enter your name, email and a password of at least 6 characters.");
-          return;
-        }
-
-        say("Creating account...");
-        const result=await auth.createUserWithEmailAndPassword(email,password);
+    $("registerButton").onclick=async()=>{
+      const name=$("loginName").value.trim(),email=$("registerEmail").value.trim(),password=$("registerPassword").value;
+      if(!name||!emailOK(email)||password.length<6){say("Enter your name, a valid email and a password with at least 6 characters.");return;}
+      try{
+        say("Creating your account...");const result=await auth.createUserWithEmailAndPassword(email,password);
         await result.user.updateProfile({displayName:name});
-        await result.user.sendEmailVerification();
+        await result.user.sendEmailVerification();await auth.signOut();
+        say("Account created. Check your inbox and spam folder for the verification email. You can resend it below if needed.");
+      }catch(e){say(e.code==="auth/email-already-in-use"?"This email already has an account. Go to sign in, or use Forgot password.":e.message);}
+    };
+    $("resendVerifyButton").onclick=async()=>{
+      const email=$("registerEmail").value.trim(),password=$("registerPassword").value;
+      if(!emailOK(email)||!password){say("Enter the account email and password above to resend verification.");return;}
+      try{
+        say("Checking your account...");const result=await auth.signInWithEmailAndPassword(email,password);
+        await result.user.reload();
+        if(result.user.emailVerified){say("This email is already verified. You can sign in.");}
+        else{await result.user.sendEmailVerification();say("A new verification email was sent. Check your inbox and spam folder.");}
         await auth.signOut();
-        say("Account created! Verify your email, then log in.");
-      } catch(e){say(e.message)}
+      }catch(e){say(e.code==="auth/user-not-found"?"No account was found for this email.":e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"?"Check the email and password, then try again.":e.message);}
     };
-
-    document.getElementById("resetButton").onclick=async()=>{
-      try {
-        const email=document.getElementById("loginEmail").value.trim();
-        if(!email){say("Enter your email address first.");return}
-        await auth.sendPasswordResetEmail(email);
-        say("Password reset email sent.");
-      } catch(e){say(e.message)}
+    $("sendResetButton").onclick=async()=>{
+      const email=$("resetEmail").value.trim();
+      if(!emailOK(email)){say("Enter a valid email address first.");return;}
+      try{say("Sending password reset link...");await auth.sendPasswordResetEmail(email);say("If an account exists for that address, a password-reset email has been sent. Check your inbox and spam folder.");}
+      catch(e){say(e.message);}
     };
-
     auth.onAuthStateChanged(async user=>{
       if(user){
-        try{
-          await user.reload();
-          if(user.emailVerified){
-            gate.style.display="none";
-            if(typeof drawSettings==="function") drawSettings();
-            if(typeof checkAdminAccess==="function") await checkAdminAccess(user);
-          } else {
-            await auth.signOut();
-            gate.style.display="flex";
-            say("Please verify your email before continuing.");
-          }
-        }catch(e){
-          gate.style.display="flex";
-          say(e.message);
-        }
-      }else{
-        gate.style.display="flex";
-      }
+        try{await user.reload();if(user.emailVerified){gate.style.display="none";if(typeof drawSettings==="function")drawSettings();if(typeof checkAdminAccess==="function")await checkAdminAccess(user);}else{await auth.signOut();gate.style.display="flex";say("Please verify your email before continuing.");}}
+        catch(e){gate.style.display="flex";say(e.message);}
+      }else{gate.style.display="flex";}
     });
-  }catch(e){say("Firebase error: "+e.message)}
+  }catch(e){say("Firebase error: "+e.message);}
 })();
 </script>
 
 <script>
+
 /* MAIN APPLICATION */
 
 const $=id=>document.getElementById(id);
@@ -686,7 +842,8 @@ const START={
   accent:"#4f46e5",
   fontSize:16,
   defaultTf:"1d",
-  refreshMs:60000
+  refreshMs:60000,
+  stopLossPct:5
 };
 
 let store={...START};
@@ -968,7 +1125,7 @@ function drawPractice(){
       ${logo(t.s)}
       <span class="mid">
         <b>${t.s}</b>
-        <small>Bought at $${fmt(t.price)}</small>
+        <small>Bought at $${fmt(t.price)} · Stop-loss ${t.stopLossPct||5}% ($${fmt(t.price*(1-(t.stopLossPct||5)/100))})</small>
         <b class="${color(p)}">${usd(p)} (${pct(p/t.cost)})</b>
       </span>
       <button class="btn" data-sell="${t.id}">Sell</button>
@@ -1145,8 +1302,23 @@ async function openCoin(){
     }
 
     $("levels").innerHTML=html;
-    const c=candleInfo(d[n],d[n-1]);
-    $("candle").innerHTML=`<b>${c[0]}</b><br>${c[1]}`;
+    const latest=d[n],previous=d[n-1],c=candleInfo(latest,previous);
+    const candleRange=latest.high-latest.low;
+    const bodyPct=candleRange?Math.abs(latest.close-latest.open)/candleRange*100:0;
+    const upperWick=latest.high-Math.max(latest.open,latest.close);
+    const lowerWick=Math.min(latest.open,latest.close)-latest.low;
+    const candleBias=latest.close>latest.open?"Bullish candle":latest.close<latest.open?"Bearish candle":"Neutral candle";
+    const candleColor=latest.close>latest.open?"green":latest.close<latest.open?"red":"yellow";
+    const context=m.a[n]>m.b[n]?"Short-term average is above long-term average": "Short-term average is below long-term average";
+    $("candle").innerHTML=`<div><b class="${candleColor}">${c[0]}</b><p class="muted">${c[1]}</p></div>
+      <div class="candle-grid">
+        <div class="candle-metric"><small>Current candle</small><b>${candleBias}</b></div>
+        <div class="candle-metric"><small>Body / full range</small><b>${bodyPct.toFixed(1)}%</b></div>
+        <div class="candle-metric"><small>Upper wick</small><b>${fmt(upperWick)}</b></div>
+        <div class="candle-metric"><small>Lower wick</small><b>${fmt(lowerWick)}</b></div>
+        <div class="candle-metric"><small>RSI momentum</small><b>${m.rsi[n].toFixed(1)}</b></div>
+        <div class="candle-metric"><small>Trend context</small><b>${context}</b></div>
+      </div><p class="muted">Educational pattern reading only. A single candle is not a reliable forecast; confirm with volume, trend, timeframe and other context. The newest candle may still be forming.</p>`;
 
     if(n>101){
       const b=backtest(d,m);
@@ -1191,7 +1363,7 @@ async function practiceBuy(){
     const price=await livePrice(s);
     store.cash-=cost;
     store.open.unshift({
-      id:Date.now(),s,price,cost,qty:cost*(1-FEE)/price
+      id:Date.now(),s,price,cost,qty:cost*(1-FEE)/price,stopLossPct:store.stopLossPct||5
     });
     save();
     drawPractice();
@@ -1202,19 +1374,40 @@ async function practiceBuy(){
   buying=false;
 }
 
+async function closePracticeTrade(t, exitPrice, reason){
+  if(!store.open.includes(t)) return;
+  const got=t.qty*exitPrice*(1-FEE);
+  store.open=store.open.filter(x=>x!==t);
+  store.cash+=got;
+  store.closed.unshift({s:t.s,profit:got-t.cost,time:Date.now()/1000,reason:reason||"Manual practice close"});
+  save();
+  drawPractice();
+}
+
 async function practiceSell(id){
   const t=store.open.find(x=>x.id===id);
   if(!t) return;
-
   try{
-    const got=t.qty*await livePrice(t.s)*(1-FEE);
-    if(!store.open.includes(t)) return;
-    store.open=store.open.filter(x=>x!==t);
-    store.cash+=got;
-    store.closed.unshift({s:t.s,profit:got-t.cost,time:Date.now()/1000});
-    save();
-    drawPractice();
+    const price=await livePrice(t.s);
+    await closePracticeTrade(t,price,"Manual practice close");
   }catch(e){alert("Could not get a price. Try again.")}
+}
+
+let checkingStops=false;
+async function checkPracticeStops(){
+  if(checkingStops || !store.open.length) return;
+  checkingStops=true;
+  try{
+    for(const t of [...store.open]){
+      const price=await livePrice(t.s);
+      const pct=t.stopLossPct||store.stopLossPct||5;
+      const stop=t.price*(1-pct/100);
+      if(price<=stop){
+        await closePracticeTrade(t,price,"Automatic simulated stop-loss");
+      }
+    }
+  }catch(e){ /* retry on next market refresh */ }
+  finally{checkingStops=false;}
 }
 
 function show(name){
@@ -1278,6 +1471,7 @@ function drawSettings(){
   $("settingFont").value=String(store.fontSize||16);
   $("settingTf").value=store.defaultTf||"1d";
   $("settingRefresh").value=String(store.refreshMs||60000);
+  $("practiceStopLoss").value=String(store.stopLossPct||5);
 
   $("settingsPracticeBalance").innerHTML=
     "<b>Fake cash: "+usd(store.cash)+"</b>"+
@@ -1291,6 +1485,7 @@ $("saveSettingsBtn").onclick=()=>{
   store.fontSize=+$("settingFont").value;
   store.defaultTf=$("settingTf").value;
   store.refreshMs=+$("settingRefresh").value;
+  store.stopLossPct=+$("practiceStopLoss").value;
 
   tf=store.defaultTf;
   save();
@@ -1431,7 +1626,13 @@ $("theme").onclick=()=>{
   store.dark=!store.dark;
   save();
   theme();
+  if($("settingTheme")) $("settingTheme").value=store.dark?"dark":"light";
 };
+
+$("settingTheme").onchange=()=>{store.dark=$("settingTheme").value==="dark";save();theme();};
+$("settingAccent").onchange=()=>{store.accent=$("settingAccent").value;save();theme();};
+$("settingFont").onchange=()=>{store.fontSize=+$("settingFont").value;save();theme();};
+$("practiceStopLoss").onchange=()=>{store.stopLossPct=+$ ("practiceStopLoss").value;save();};
 
 $("favBtn").onclick=()=>{
   store.favs=store.favs.includes(coin)
@@ -1462,6 +1663,7 @@ $("amount").oninput=calculate;
 
 function update(){
   refresh();
+  checkPracticeStops();
   if(tab==="detail") openCoin();
 }
 
