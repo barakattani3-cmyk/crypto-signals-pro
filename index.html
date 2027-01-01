@@ -581,6 +581,14 @@ footer{opacity:.8}
 
 <!-- SETTINGS -->
 <section id="settings" hidden>
+  <div class="settings-card">
+    <h2>Administrator access check</h2>
+    <p class="muted">This diagnostic checks whether the signed-in account has the administrator role.</p>
+    <div class="settings-row"><small>Access status</small><b id="settingsAdminStatus">Not checked</b></div>
+    <div class="settings-row"><small>Signed-in UID</small><small id="settingsAdminUid" style="overflow-wrap:anywhere">-</small></div>
+    <p id="settingsAdminMessage" class="settings-status" aria-live="polite">Sign in, then refresh this check.</p>
+    <button class="btn" id="settingsAdminCheck" type="button">CHECK ADMIN ACCESS</button>
+  </div>
 
   <div class="settings-card">
     <h2>My Profile</h2>
@@ -1431,29 +1439,36 @@ async function checkAdminAccess(user){
   const nav=document.getElementById("adminNavBtn");
   const status=document.getElementById("adminStatus");
   const message=document.getElementById("adminMessage");
+  const settingsStatus=document.getElementById("settingsAdminStatus");
+  const settingsUid=document.getElementById("settingsAdminUid");
+  const settingsMessage=document.getElementById("settingsAdminMessage");
+  const setStatus=(text)=>{ if(status) status.textContent=text; if(settingsStatus) settingsStatus.textContent=text; };
+  const setMessage=(text)=>{ if(message) message.textContent=text; if(settingsMessage) settingsMessage.textContent=text; };
   if(!nav || !status) return false;
   nav.hidden=true;
-  if(!user){ status.textContent="Not signed in"; return false; }
+  if(!user){ setStatus("Not signed in"); setMessage("Please sign in first."); if(settingsUid) settingsUid.textContent="-"; return false; }
   document.getElementById("adminEmail").textContent=user.email || "-";
   document.getElementById("adminUid").textContent=user.uid;
-  status.textContent="Checking...";
-  if(message) message.textContent="";
+  if(settingsUid) settingsUid.textContent=user.uid;
+  setStatus("Checking...");
+  setMessage("");
   try{
     if(!firebase.firestore){ throw new Error("Firestore SDK did not load. Refresh the page and try again."); }
     const db=firebase.firestore();
     const snap=await db.collection("admins").doc(user.uid).get();
     const allowed=snap.exists && snap.data() && snap.data().role==="admin";
-    status.textContent=allowed ? "Administrator verified" : "No administrator permission";
+    setStatus(allowed ? "Administrator verified" : "No administrator permission");
     if(allowed){ nav.hidden=false; }
-    if(message) message.textContent=allowed ? "Your admin access is active." : "Check that the admins document ID is exactly your Firebase UID and its role field is the string admin.";
+    setMessage(allowed ? "Your admin access is active. The Admin button should now appear." : "Firestore found no matching admins document with role set to the string admin.");
     return !!allowed;
   }catch(e){
-    status.textContent="Could not verify access";
-    if(message) message.textContent=e.message || "Firestore access check failed.";
+    setStatus("Could not verify access");
+    setMessage(e.message || "Firestore access check failed.");
     return false;
   }
 }
 document.getElementById("adminRefreshBtn").addEventListener("click",()=>checkAdminAccess(window.accountAuth && window.accountAuth.currentUser));
+document.getElementById("settingsAdminCheck").addEventListener("click",()=>checkAdminAccess(window.accountAuth && window.accountAuth.currentUser));
 
 /* SETTINGS */
 
