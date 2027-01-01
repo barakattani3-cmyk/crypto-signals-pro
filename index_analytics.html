@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Signals Pro</title>
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ES56XXH23X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ES56XXH23X');
+</script>
+
+
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<style>
+:root {
+  --bg:#f1f4fa;
+  --card:#fff;
+  --text:#0f172a;
+  --soft:#64748b;
+  --line:#e2e8f0;
+  --green:#15803d;
+  --red:#dc2626;
+  --yellow:#a16207;
+  --main:#4f46e5;
+}
+.dark {
+  --bg:#0b0e14;
+  --card:#141922;
+  --text:#f1f5f9;
+  --soft:#94a3b8;
+  --line:#263041;
+  --green:#22c55e;
+  --red:#f87171;
+  --yellow:#facc15;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,Arial,sans-serif;
+  padding:0 14px 100px;
+}
+.app {max-width:460px;margin:auto}
+header {
+  background:linear-gradient(135deg,#1d4ed8,#7c3aed);
+  color:white;
+  margin:0 -14px;
+  padding:24px 18px;
+  border-radius:0 0 24px 24px;
+}
+header button {
+  float:right;
+  background:#ffffff30;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:9px;
+}
+h1 {font-size:22px;margin:0 0 5px}
+h2 {font-size:17px;margin:0 0 8px}
+header div {font-size:12px}
+small,.muted {color:var(--soft);font-size:12px;line-height:1.6}
+.card,.settings-card {
+  background:var(--card);
+  border-radius:18px;
+  padding:16px;
+  margin:14px 0;
+  border:1px solid var(--line);
+}
+.coin {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:12px 0;
+  background:none;
+  border:0;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  font-size:15px;
+  color:var(--text);
+}
+.coin small {display:block}
+.mid {flex:1}
+.right {text-align:right}
+.logo {
+  position:relative;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#e0e7ff;
+  color:#4338ca;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.logo img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:white;
+}
+.green {color:var(--green)}
+.red {color:var(--red)}
+.yellow {color:var(--yellow)}
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  font-size:16px;
+  background:var(--card);
+  color:var(--text);
+  margin:4px 0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:8px;
+}
+.grid b {display:block}
+.btn {
+  background:var(--main);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:12px;
+  font-size:15px;
+  font-weight:600;
+  margin-top:8px;
+  cursor:pointer;
+}
+.tf {display:flex;gap:6px;margin-bottom:10px}
+.tf button {
+  flex:1;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:none;
+  color:var(--text);
+}
+.tf .on {background:var(--main);color:white}
+#price {font-size:32px;font-weight:700}
+#signal {font-size:26px;font-weight:800}
+#chart {height:320px}
+table {width:100%;border-collapse:collapse;font-size:14px}
+td,th {
+  padding:9px 4px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+}
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  background:var(--card);
+  border-top:1px solid var(--line);
+  padding-bottom:18px;
+  z-index:9;
+  overflow-x:auto;
+}
+nav button {
+  flex:1;
+  min-width:55px;
+  padding:15px 2px;
+  background:none;
+  border:0;
+  color:var(--soft);
+  font-size:11px;
+  font-weight:600;
+}
+nav .on {color:var(--main)}
+.settings-row {
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.settings-row:last-child {border-bottom:0}
+.settings-row label {
+  display:block;
+  font-weight:600;
+  font-size:14px;
+}
+.settings-card .btn {width:100%}
+.settings-danger {background:#dc2626}
+.settings-status {
+  font-size:13px;
+  color:var(--green);
+  overflow-wrap:anywhere;
+}
+
+/* LOGIN */
+#loginGate {
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:#08111f;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.login-card {
+  width:100%;
+  max-width:390px;
+  padding:25px;
+  background:#17243a;
+  border-radius:18px;
+  text-align:center;
+}
+.login-card input {
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #40506b;
+  border-radius:8px;
+  background:white;
+  color:#111827;
+}
+.login-card button {
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:0;
+  border-radius:8px;
+  background:#00d49a;
+  color:#071b17;
+  font-weight:bold;
+}
+#loginMessage {
+  color:#00e6a0;
+  overflow-wrap:anywhere;
+  font-size:13px;
+}
+.owner {
+  margin-top:25px;
+  color:#00e6a0;
+  font-size:13px;
+  font-weight:bold;
+}
+
+
+/* CRYPTO SIGNALS PRO — PROFESSIONAL RESPONSIVE DESIGN REFRESH */
+:root{
+  --bg:#f4f7fc;--card:#ffffff;--text:#152238;--soft:#687991;
+  --line:#e5ebf4;--green:#0f9f75;--red:#e05260;--yellow:#b7791f;
+  --main:#5265e8;--shadow:0 12px 34px rgba(24,39,75,.07);
+}
+.dark{
+  --bg:#080f1c;--card:#111c2d;--text:#edf3ff;--soft:#9aabc4;
+  --line:#26364d;--green:#34d399;--red:#fb7185;--yellow:#fbbf24;
+  --shadow:0 14px 38px rgba(0,0,0,.22);
+}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(82,101,232,.11),transparent 45%),var(--bg);color:var(--text);letter-spacing:.01em;transition:background .2s,color .2s}
+.app{max-width:1120px;margin:0 auto;padding-bottom:24px}
+header{position:relative;overflow:hidden;margin:0 -14px 20px;padding:30px 24px 28px;border-radius:0 0 28px 28px;background:linear-gradient(118deg,#142c57 0%,#344fc5 52%,#7451c8 100%);box-shadow:0 16px 36px rgba(42,61,150,.22)}
+header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff26;border-radius:50%;right:-55px;top:-105px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08;pointer-events:none}
+header h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.04em;margin:4px 0 8px}
+header div{font-size:13px;color:#e0e7ff;position:relative;z-index:1}
+header button{position:relative;z-index:2;float:right;border:1px solid #ffffff45;background:#ffffff18;backdrop-filter:blur(10px);border-radius:12px;padding:10px 14px;font-weight:700}
+.card,.settings-card{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:20px;margin:16px 0;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,background .2s}
+.card h2,.settings-card h2{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+.coin{padding:14px 8px;border-radius:12px;border-bottom:1px solid var(--line);transition:background .15s}
+.coin:active{background:rgba(82,101,232,.08)}
+.logo{width:40px;height:40px;background:rgba(82,101,232,.12);color:var(--main)}
+input,select{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:13px 14px;outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--main);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 15%,transparent)}
+.btn{border-radius:12px;padding:13px 16px;background:linear-gradient(135deg,var(--main),#7955d9);box-shadow:0 7px 16px color-mix(in srgb,var(--main) 22%,transparent);transition:transform .15s,filter .15s}
+.btn:active{transform:translateY(1px);filter:brightness(.96)}
+.tf button{border-radius:11px;font-weight:700}
+.tf .on{background:var(--main);border-color:var(--main)}
+#price{font-size:clamp(29px,6vw,38px);letter-spacing:-.045em}
+#signal{letter-spacing:-.035em}
+#chart{height:340px;border-radius:14px;overflow:hidden}
+.grid{gap:14px}
+table{border-spacing:0;border-radius:12px;overflow:hidden}
+th{color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+td,th{padding:12px 8px}
+.settings-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.settings-row label{margin-bottom:7px}
+.settings-card .btn{margin-top:10px}
+.settings-status{padding:8px 0;font-weight:600}
+nav{left:50%;transform:translateX(-50%);bottom:12px;width:min(900px,calc(100% - 24px));border:1px solid var(--line);border-radius:18px;padding:5px 7px 7px;box-shadow:0 12px 35px rgba(15,23,42,.18);backdrop-filter:blur(18px);background:color-mix(in srgb,var(--card) 92%,transparent)}
+nav button{border-radius:12px;min-width:68px;padding:12px 5px;font-size:12px;transition:background .15s,color .15s}
+nav button.on{background:color-mix(in srgb,var(--main) 12%,transparent);color:var(--main)}
+#loginGate{overflow:auto;background:radial-gradient(circle at 15% 15%,#3049a9 0,transparent 34%),radial-gradient(circle at 90% 85%,#593a9d 0,transparent 34%),linear-gradient(135deg,#071326,#101d35 58%,#11152c);}
+#loginGate:before,#loginGate:after{content:"";position:fixed;border:1px solid #ffffff16;border-radius:50%;pointer-events:none}
+#loginGate:before{width:390px;height:390px;top:-190px;right:-120px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+#loginGate:after{width:300px;height:300px;bottom:-180px;left:-100px;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff05}
+.login-card{position:relative;z-index:1;max-width:430px;padding:34px 30px 26px;border:1px solid #ffffff24;border-radius:25px;text-align:left;background:linear-gradient(145deg,rgba(26,43,72,.97),rgba(15,27,48,.97));box-shadow:0 28px 80px rgba(0,0,0,.4);backdrop-filter:blur(18px)}
+/* Removed duplicate pseudo-element logo; the single .login-mark is the login logo. */
+.login-card h2{text-align:center;font-size:22px;letter-spacing:.025em;color:#fff;margin:0 0 8px}
+.login-card>p:first-of-type{text-align:center;color:#aebdd4;margin:0 0 24px;font-size:13px}
+.login-card input{display:block;width:100%;padding:14px 15px;margin:10px 0;border:1px solid #3c506e;border-radius:12px;background:#0d1a2d;color:#f8fafc;font-size:15px}
+.login-card input::placeholder{color:#8294af}
+.login-card input:focus{border-color:#8291ff;box-shadow:0 0 0 3px #7184ff24}
+.login-card button{width:100%;padding:14px;margin-top:10px;border-radius:12px;background:linear-gradient(135deg,#6378ff,#8059dc);color:white;font-size:13px;font-weight:800;letter-spacing:.04em;box-shadow:0 8px 20px #5265e83d}
+.login-card #registerButton{background:#233754;border:1px solid #405878;box-shadow:none;color:#e6eeff}
+.login-card #resetButton,.login-card #resendVerifyButton{background:transparent;border:1px solid #40516d;color:#b9c8e1;box-shadow:none;font-size:11px;padding:11px}
+#loginMessage{min-height:18px;text-align:center;color:#7ce6bd;margin:12px 0}
+.owner{text-align:center;border-top:1px solid #ffffff18;padding-top:18px;margin-top:20px;color:#9eafff;font-size:11px;line-height:1.8;letter-spacing:.06em}
+footer{opacity:.8}
+@media(min-width:700px){
+  body{padding-left:24px;padding-right:24px}
+  header{margin-left:-24px;margin-right:-24px;padding-left:max(32px,calc((100vw - 1070px)/2));padding-right:max(32px,calc((100vw - 1070px)/2))}
+  #home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+  #home .card:first-child{grid-column:1/-1}
+  #coins .card,#detail .card,#practice .card,#compare .card,#settings .settings-card,#admin .card{padding:24px}
+  #chart{height:420px}
+}
+@media(max-width:520px){
+  body{padding-left:10px;padding-right:10px;padding-bottom:92px}
+  header{margin-left:-10px;margin-right:-10px;padding:24px 16px 23px}
+  .card,.settings-card{padding:16px;border-radius:17px;margin:12px 0}
+  nav{bottom:7px;width:calc(100% - 14px);overflow-x:auto}
+  nav button{min-width:58px;font-size:10px;padding:11px 3px}
+  .login-card{padding:27px 21px;border-radius:22px}
+  #chart{height:290px}
+}
+
+/* Refined authentication experience */
+#loginGate{overflow-y:auto;background:radial-gradient(ellipse at 15% 10%,#263d83 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#442c79 0,transparent 40%),linear-gradient(145deg,#071326,#101b31 58%,#0a1222)}
+.login-card{max-width:440px;padding:30px 28px 22px;border:1px solid #ffffff20;border-radius:26px;text-align:left;background:linear-gradient(150deg,rgba(24,39,65,.97),rgba(12,23,41,.98));box-shadow:0 28px 90px #0008;backdrop-filter:blur(18px)}
+.login-mark{width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#647cff,#9865e9);font-weight:900;font-size:21px;box-shadow:0 10px 30px #647cff55}.login-mark span{color:#a8f3dc}
+.login-kicker{text-align:center;color:#91a8d0;font-size:10px;font-weight:800;letter-spacing:.2em;margin-bottom:8px}
+.login-card h2{text-align:center;color:#fff;font-size:25px;margin:0 0 7px}.login-card>p:not(#loginMessage){text-align:center;color:#aab9d0;font-size:13px;margin:0 0 22px}
+.login-card label{display:block;color:#d4def0;text-align:left;font-size:12px;font-weight:700;margin:13px 0 6px}
+.login-card input{display:block;width:100%;padding:14px 15px;margin:0;border:1px solid #3b4e6b;border-radius:12px;background:#0b1729;color:#fff;font-size:15px;outline:none}
+.login-card input:focus{border-color:#8294ff;box-shadow:0 0 0 3px #7184ff26}.login-card input::placeholder{color:#71839e}
+.login-card button{width:100%;padding:13px 14px;margin-top:11px;border-radius:12px;font-weight:800;letter-spacing:.02em;cursor:pointer}
+.login-card .auth-primary{border:0;background:linear-gradient(110deg,#617cff,#8a5de0);color:white;box-shadow:0 9px 22px #5265e83d}
+.login-card .auth-secondary{border:1px solid #465a7b;background:#223653;color:#e6edff}
+.login-card .auth-link{border:0;background:transparent;color:#aebfff;font-size:12px;padding:8px;margin-top:7px;box-shadow:none}
+.auth-divider{display:flex;align-items:center;gap:10px;color:#8294af;font-size:11px;margin:16px 0 2px}.auth-divider:before,.auth-divider:after{content:'';height:1px;background:#34445e;flex:1}
+.verify-box{margin-top:18px;padding:14px;border:1px solid #3b4d69;border-radius:14px;background:#ffffff08}.verify-box b{font-size:12px;color:#e5edff}.verify-box p,.reset-note{font-size:12px;line-height:1.55;color:#9fb0ca;margin:6px 0 2px}
+#loginMessage{min-height:20px;text-align:center;color:#8ff0c8;margin:12px 0 0}.owner{text-align:center;color:#8294af;font-size:10px;line-height:1.8;margin-top:20px}
+#candle{line-height:1.65}.candle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.candle-metric{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.candle-metric small{display:block}.candle-metric b{display:block;margin-top:3px}
+@media(max-width:420px){.login-card{padding:25px 19px;border-radius:22px}.login-card h2{font-size:22px}}
+
+
+
+/* Community feedback carousel */
+.reviews-wrap{overflow:hidden;position:relative;margin-top:12px}
+.reviews-track{display:flex;gap:12px;width:max-content;animation:review-scroll 34s linear infinite;padding:3px 2px 10px}
+.reviews-wrap:hover .reviews-track,.reviews-wrap:focus-within .reviews-track{animation-play-state:paused}
+.review-card{width:245px;max-width:75vw;background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:14px;white-space:normal}
+.review-top{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.review-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;font-weight:700}
+.review-stars{color:#d69e19;letter-spacing:2px;font-size:13px}
+.review-tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);border:1px solid var(--line);padding:3px 6px;border-radius:20px}
+@keyframes review-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.reviews-track{animation:none;flex-wrap:wrap;width:auto}}
+
+</style>
+</head>
+
+<body>
+
+<div id="loginGate">
+  <div class="login-card">
+    <div class="login-mark">CS<span>+</span></div>
+    <div class="login-kicker">MARKET INTELLIGENCE</div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p id="authSubtitle">Sign in to explore the crypto research dashboard.</p>
+    <div id="loginPanel">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password">
+      <button id="loginButton" class="auth-primary">Sign in</button>
+      <button id="resetButton" class="auth-link">Forgot password?</button>
+      <div class="auth-divider"><span>New to Crypto Signals Pro?</span></div>
+      <button id="showRegisterButton" class="auth-secondary">Create an account</button>
+    </div>
+    <div id="registerPanel" hidden>
+      <label for="loginName">Full name</label>
+      <input id="loginName" autocomplete="name" placeholder="Your name">
+      <label for="registerEmail">Email address</label>
+      <input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="registerPassword">Create password</label>
+      <input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+      <button id="registerButton" class="auth-primary">Create account & send verification</button>
+      <div class="verify-box" role="note" aria-label="Email verification instructions">
+        <b>Check your email to verify your account</b>
+        <p>After creating your account, open the verification email we send you and follow its link. If you don't see it in your inbox, check your Spam or Junk folder too.</p>
+      </div>
+      <div class="verify-box">
+        <b>Didn't receive the verification email?</b>
+        <p>Enter the same email and password above, then request another verification email.</p>
+        <button id="resendVerifyButton" class="auth-secondary">Resend verification email</button>
+      </div>
+      <button id="showLoginButton" class="auth-link">Back to sign in</button>
+    </div>
+    <div id="resetPanel" hidden>
+      <p class="reset-note">Enter the email address on your account. We'll send you a secure password-reset link.</p>
+      <label for="resetEmail">Email address</label>
+      <input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <button id="sendResetButton" class="auth-primary">Send reset link</button>
+      <button id="backLoginFromReset" class="auth-link">Back to sign in</button>
+    </div>
+    <p id="loginMessage" role="status" aria-live="polite"></p>
+    <div class="owner">CREATED BY BARAKAT ZURMAT KHAN<br>© 2027 Crypto Signals Pro</div>
+  </div>
+</div>
+
+<div class="app">
+
+<header>
+  <button id="theme">Dark / Light</button>
+  <h1>Crypto Signals Pro</h1>
+  <div id="updated">Loading market...</div>
+</header>
+
+<section id="home">
+  <div class="card">
+    <h2>Market now</h2>
+    <div id="market">Loading...</div>
+  </div>
+  <div class="card">
+    <h2>Favorites</h2>
+    <div id="favs"></div>
+  </div>
+  <div class="card">
+    <h2>Strongest setups</h2>
+    <div class="muted">Educational indicator results, not guarantees.</div>
+    <div id="best"></div>
+  </div>
+  <div class="card">
+    <h2>Danger list</h2>
+    <div id="danger"></div>
+  </div>
+  <div class="card">
+    <h2>Blue chip coins</h2>
+    <h2 class="green">Above 50-day average</h2>
+    <div id="blueUp"></div>
+    <h2 class="red">Below 50-day average</h2>
+    <div id="blueDown"></div>
+  </div>
+  <div class="card" aria-label="Community feedback examples">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div>
+        <h2>Community feedback</h2>
+        <div class="muted">A preview of the kind of feedback this community section can display.</div>
+      </div>
+      <span class="review-tag">Demo examples</span>
+    </div>
+    <div class="reviews-wrap" aria-label="Automatically scrolling sample feedback">
+      <div class="reviews-track">
+        <article class="review-card"><div class="review-top"><div class="review-avatar">M</div><div><strong>Market learner</strong><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div></div></div><p class="muted">“The market overview makes it easier to follow price movements and learn the basics.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">A</div><div><strong>App explorer</strong><div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div></div></div><p class="muted">“I like having charts and educational indicators together in one place.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">S</div><div><strong>Crypto student</strong><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div></div></div><p class="muted">“A useful layout for exploring public market information and practicing analysis.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">M</div><div><strong>Market learner</strong><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div></div></div><p class="muted">“The market overview makes it easier to follow price movements and learn the basics.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">A</div><div><strong>App explorer</strong><div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div></div></div><p class="muted">“I like having charts and educational indicators together in one place.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+        <article class="review-card"><div class="review-top"><div class="review-avatar">S</div><div><strong>Crypto student</strong><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div></div></div><p class="muted">“A useful layout for exploring public market information and practicing analysis.”</p><span class="review-tag">Sample feedback · not a real user review</span></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coins" hidden>
+  <div class="card">
+    <h2>Coin finder</h2>
+    <input id="search" placeholder="Search coin, e.g. BTC">
+    <div class="grid">
+      <select id="fSignal">
+        <option value="">Any signal</option>
+        <option>BUY</option>
+        <option>SELL</option>
+        <option>WAIT</option>
+      </select>
+      <select id="fScore">
+        <option value="0">Any score</option>
+        <option value="50">50% or more</option>
+        <option value="80">80% or more</option>
+        <option value="100">100% only</option>
+      </select>
+      <select id="fPrice">
+        <option value="">Any price</option>
+        <option value="1">Under $1</option>
+        <option value="10">Under $10</option>
+        <option value="100">Under $100</option>
+      </select>
+      <select id="fSort">
+        <option value="vol">Top volume</option>
+        <option value="score">Top score</option>
+        <option value="up">Top gainers</option>
+        <option value="down">Top losers</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="detail" hidden>
+  <div class="card">
+    <div id="title"></div>
+    <div id="price">...</div>
+    <div id="signal"></div>
+    <div class="muted" id="date"></div>
+    <button class="btn" id="favBtn">Add to favorites</button>
+  </div>
+
+  <div class="card">
+    <div class="tf" id="tfs">
+      <button data-tf="1h">1H</button>
+      <button data-tf="4h">4H</button>
+      <button data-tf="1d" class="on">Daily</button>
+      <button data-tf="1w">Weekly</button>
+    </div>
+    <div id="chart"></div>
+    <div class="grid" id="levels"></div>
+  </div>
+
+  <div class="card">
+    <h2>Calculator and practice buy</h2>
+    <label class="muted" for="amount">Fake money amount ($)</label>
+    <input id="amount" type="number" min="0" value="100">
+    <div class="grid" id="calc"></div>
+    <button class="btn" id="buy">Practice buy</button>
+    <div class="muted" id="buyNote"></div>
+  </div>
+
+  <div class="card">
+    <h2>Candle analysis</h2>
+    <div id="candle"></div>
+  </div>
+  <div class="card">
+    <h2>Daily score checks</h2>
+    <div id="checks"></div>
+  </div>
+  <div class="card">
+    <h2>Signal history</h2>
+    <div class="grid" id="past"></div>
+    <div class="muted" id="period"></div>
+    <div id="history"></div>
+  </div>
+</section>
+
+<section id="practice" hidden>
+  <div class="card">
+    <h2>Practice account</h2>
+    <div class="grid" id="account"></div>
+  </div>
+  <div class="card">
+    <h2>Open practice trades</h2>
+    <label class="muted" for="practiceStopLoss">Automatic practice stop-loss</label>
+    <select id="practiceStopLoss">
+      <option value="2">2% below entry</option>
+      <option value="5">5% below entry</option>
+      <option value="10">10% below entry</option>
+      <option value="15">15% below entry</option>
+    </select>
+    <p class="muted">Simulation only. The app checks prices when its market refresh runs; this is not a real order or guaranteed execution.</p>
+    <div id="open"></div>
+  </div>
+  <div class="card">
+    <h2>Closed trades</h2>
+    <div id="closed"></div>
+    <button class="btn" id="reset">Reset account</button>
+  </div>
+</section>
+
+<section id="compare" hidden>
+  <div class="card">
+    <h2>Compare coins</h2>
+    <div class="grid">
+      <select id="c1"></select>
+      <select id="c2"></select>
+    </div>
+    <div id="table"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" hidden>
+  <div class="settings-card">
+    <h2>Administrator access check</h2>
+    <p class="muted">This diagnostic checks whether the signed-in account has the administrator role.</p>
+    <div class="settings-row"><small>Access status</small><b id="settingsAdminStatus">Not checked</b></div>
+    <div class="settings-row"><small>Signed-in UID</small><small id="settingsAdminUid" style="overflow-wrap:anywhere">-</small></div>
+    <p id="settingsAdminMessage" class="settings-status" aria-live="polite">Sign in, then refresh this check.</p>
+    <button class="btn" id="settingsAdminCheck" type="button">CHECK ADMIN ACCESS</button>
+    <button class="btn" id="openAdminDashboardBtn" data-tab="admin" type="button" hidden style="margin-top:12px;width:100%;">OPEN ADMIN DASHBOARD</button>
+  </div>
+
+  <div class="settings-card">
+    <h2>My Profile</h2>
+    <div class="settings-row">
+      <small>Account name</small>
+      <b id="profileName">Loading...</b>
+    </div>
+    <div class="settings-row">
+      <small>Email address</small>
+      <b id="profileEmail">Loading...</b>
+    </div>
+    <div class="settings-row">
+      <small>Email verification</small>
+      <b id="profileVerified">Loading...</b>
+    </div>
+    <div class="settings-row">
+      <small>Account created</small>
+      <b id="profileCreated">Loading...</b>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <h2>Appearance</h2>
+    <div class="settings-row">
+      <label>Theme</label>
+      <select id="settingTheme">
+        <option value="light">Light mode</option>
+        <option value="dark">Dark mode</option>
+      </select>
+    </div>
+    <div class="settings-row">
+      <label>Accent colour</label>
+      <select id="settingAccent">
+        <option value="#4f46e5">Indigo</option>
+        <option value="#2563eb">Blue</option>
+        <option value="#059669">Emerald</option>
+        <option value="#7c3aed">Violet</option>
+        <option value="#e11d48">Rose</option>
+      </select>
+    </div>
+    <div class="settings-row">
+      <label>Font size</label>
+      <select id="settingFont">
+        <option value="14">Small</option>
+        <option value="16">Normal</option>
+        <option value="18">Large</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <h2>Market Preferences</h2>
+    <div class="settings-row">
+      <label>Default chart timeframe</label>
+      <select id="settingTf">
+        <option value="1h">1 Hour</option>
+        <option value="4h">4 Hours</option>
+        <option value="1d">Daily</option>
+        <option value="1w">Weekly</option>
+      </select>
+    </div>
+    <div class="settings-row">
+      <label>Market refresh interval</label>
+      <select id="settingRefresh">
+        <option value="30000">30 seconds</option>
+        <option value="60000">1 minute</option>
+        <option value="120000">2 minutes</option>
+        <option value="300000">5 minutes</option>
+      </select>
+    </div>
+    <button class="btn" id="saveSettingsBtn">SAVE PREFERENCES</button>
+    <p id="settingsMessage" class="settings-status"></p>
+  </div>
+
+  <div class="settings-card">
+    <h2>Practice Account</h2>
+    <p class="muted">Simulated money only. No real trades are made.</p>
+    <div id="settingsPracticeBalance"></div>
+    <button class="btn settings-danger" id="practiceResetFromSettings">
+      RESET PRACTICE ACCOUNT
+    </button>
+  </div>
+
+  <div class="settings-card">
+    <h2>Security</h2>
+    <button class="btn" id="resetPasswordBtn">
+      SEND PASSWORD RESET EMAIL
+    </button>
+    <button class="btn settings-danger" id="logoutBtn">LOG OUT</button>
+    <p id="securityMessage" class="settings-status"></p>
+  </div>
+
+  <div class="settings-card">
+    <h2>Data Management</h2>
+    <button class="btn" id="exportBtn">EXPORT PREFERENCES</button>
+    <div class="settings-row">
+      <label>Import preferences</label>
+      <input type="file" id="importFile" accept=".json,application/json">
+    </div>
+    <button class="btn settings-danger" id="resetPrefsBtn">
+      RESET APP PREFERENCES
+    </button>
+  </div>
+
+  <div class="settings-card">
+    <h2>About Crypto Signals Pro</h2>
+    <p>Version 2.0</p>
+    <p class="muted">
+      Educational cryptocurrency market analysis and simulated trading.
+      Signals and scores are not guarantees.
+    </p>
+    <b>Created by Barakat Zurmat Khan</b>
+  </div>
+
+</section>
+
+
+<!-- ADMIN DASHBOARD: visible only after Firestore role check -->
+<section id="admin" hidden>
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+    <p class="muted">Administrator access is checked against your signed-in Firebase UID and the admins collection.</p>
+    <div class="settings-row"><small>Signed-in account</small><b id="adminEmail">-</b></div>
+    <div class="settings-row"><small>Administrator status</small><b id="adminStatus">Checking...</b></div>
+    <div class="settings-row"><small>Your Firebase UID</small><small id="adminUid" style="overflow-wrap:anywhere">-</small></div>
+    <button class="btn" id="adminRefreshBtn" type="button">CHECK ACCESS AGAIN</button>
+    <p id="adminMessage" class="settings-status" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <h2>Platform overview</h2>
+    <p class="muted">This first version verifies administrator access. Visitor analytics, user management and premium controls have not been connected yet.</p>
+  </div>
+</section>
+
+<p class="muted">
+  Educational use only. All practice trades use simulated money.
+  Market scores are not guarantees.
+</p>
+
+<footer class="muted" style="text-align:center;padding:15px">
+  Created by Barakat Zurmat Khan
+</footer>
+</div>
+
+<nav>
+  <button data-tab="home" class="on">Home</button>
+  <button data-tab="coins">Coins</button>
+  <button data-tab="detail">Chart</button>
+  <button data-tab="practice">Practice</button>
+  <button data-tab="compare">Compare</button>
+  <button data-tab="settings">Settings</button>
+  <button data-tab="admin" id="adminNavBtn" hidden>Admin</button>
+</nav>
+
+<script>
+/* FIREBASE AUTHENTICATION */
+(function(){
+  const firebaseConfig = {
+    apiKey:"AIzaSyDU88OKANcGZyn2HijlbIrTJniXfqXm0pA",
+    authDomain:"crypto-signals-pro-584a7.firebaseapp.com",
+    projectId:"crypto-signals-pro-584a7",
+    storageBucket:"crypto-signals-pro-584a7.firebasestorage.app",
+    messagingSenderId:"1042459852717",
+    appId:"1:1042459852717:web:0aedd9c3e54c5948ba2b24"
+  };
+  const $=id=>document.getElementById(id);
+  const gate=$("loginGate"), message=$("loginMessage");
+  const say=t=>message.textContent=t;
+  const emailOK=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  function showAuth(which){
+    $("loginPanel").hidden=which!=="login";
+    $("registerPanel").hidden=which!=="register";
+    $("resetPanel").hidden=which!=="reset";
+    $("authTitle").textContent=which==="register"?"Create your account":which==="reset"?"Reset your password":"Welcome back";
+    $("authSubtitle").textContent=which==="register"?"Create an account and verify your email.":which==="reset"?"We'll email you a secure reset link.":"Sign in to explore the crypto research dashboard.";
+    say("");
+  }
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const auth=firebase.auth(); window.accountAuth=auth;
+    $("showRegisterButton").onclick=()=>showAuth("register");
+    $("showLoginButton").onclick=()=>showAuth("login");
+    $("backLoginFromReset").onclick=()=>showAuth("login");
+    $("resetButton").onclick=()=>{
+      $("resetEmail").value=$("loginEmail").value.trim();
+      showAuth("reset");
+    };
+    $("loginButton").onclick=async()=>{
+      const email=$("loginEmail").value.trim(), password=$("loginPassword").value;
+      if(!emailOK(email)||!password){say("Enter a valid email address and your password.");return;}
+      try{
+        say("Signing in..."); const result=await auth.signInWithEmailAndPassword(email,password);
+        await result.user.reload();
+        if(!result.user.emailVerified){await auth.signOut();say("Your email is not verified yet. Open Create an account and use Resend verification email.");return;}
+        say("Signed in successfully.");
+      }catch(e){say(e.code==="auth/invalid-credential"?"Email or password is incorrect.":e.message);}
+    };
+    $("registerButton").onclick=async()=>{
+      const name=$("loginName").value.trim(),email=$("registerEmail").value.trim(),password=$("registerPassword").value;
+      if(!name||!emailOK(email)||password.length<6){say("Enter your name, a valid email and a password with at least 6 characters.");return;}
+      try{
+        say("Creating your account...");const result=await auth.createUserWithEmailAndPassword(email,password);
+        await result.user.updateProfile({displayName:name});
+        await result.user.sendEmailVerification();await auth.signOut();
+        say("Account created. Check your inbox and spam folder for the verification email. You can resend it below if needed.");
+      }catch(e){say(e.code==="auth/email-already-in-use"?"This email already has an account. Go to sign in, or use Forgot password.":e.message);}
+    };
+    $("resendVerifyButton").onclick=async()=>{
+      const email=$("registerEmail").value.trim(),password=$("registerPassword").value;
+      if(!emailOK(email)||!password){say("Enter the account email and password above to resend verification.");return;}
+      try{
+        say("Checking your account...");const result=await auth.signInWithEmailAndPassword(email,password);
+        await result.user.reload();
+        if(result.user.emailVerified){say("This email is already verified. You can sign in.");}
+        else{await result.user.sendEmailVerification();say("A new verification email was sent. Check your inbox and spam folder.");}
+        await auth.signOut();
+      }catch(e){say(e.code==="auth/user-not-found"?"No account was found for this email.":e.code==="auth/wrong-password"||e.code==="auth/invalid-credential"?"Check the email and password, then try again.":e.message);}
+    };
+    $("sendResetButton").onclick=async()=>{
+      const email=$("resetEmail").value.trim();
+      if(!emailOK(email)){say("Enter a valid email address first.");return;}
+      try{say("Sending password reset link...");await auth.sendPasswordResetEmail(email);say("If an account exists for that address, a password-reset email has been sent. Check your inbox and spam folder.");}
+      catch(e){say(e.message);}
+    };
+    auth.onAuthStateChanged(async user=>{
+      if(user){
+        try{await user.reload();if(user.emailVerified){gate.style.display="none";if(typeof drawSettings==="function")drawSettings();if(typeof checkAdminAccess==="function")await checkAdminAccess(user);}else{await auth.signOut();gate.style.display="flex";say("Please verify your email before continuing.");}}
+        catch(e){gate.style.display="flex";say(e.message);}
+      }else{gate.style.display="flex";}
+    });
+  }catch(e){say("Firebase error: "+e.message);}
+})();
+</script>
+
+<script>
+
+/* MAIN APPLICATION */
+
+const $=id=>document.getElementById(id);
+const API="https://data-api.binance.vision/api/v3/";
+const FEE=0.001;
+
+const SKIP=[
+  "USDC","FDUSD","TUSD","USDP","DAI","EUR","USDE",
+  "USD1","XUSD","BFUSD","RLUSD","PAXG","XAUT","AEUR","EURI"
+];
+
+const BLUE=[
+  "BTC","ETH","BNB","SOL","XRP","ADA","DOGE",
+  "TRX","LINK","AVAX","LTC","BCH","DOT","XLM"
+];
+
+const START={
+  cash:10000,
+  open:[],
+  closed:[],
+  favs:["BTC","ETH"],
+  dark:false,
+  accent:"#4f46e5",
+  fontSize:16,
+  defaultTf:"1d",
+  refreshMs:60000,
+  stopLossPct:5
+};
+
+let store={...START};
+
+try{
+  store={...START,...JSON.parse(localStorage.getItem("signalsPro")||"{}")};
+}catch(e){}
+
+function save(){
+  localStorage.setItem("signalsPro",JSON.stringify(store));
+}
+
+let data={};
+let coin="BTC";
+let tab="home";
+let tf=store.defaultTf;
+let busy=false;
+let buying=false;
+let request=0;
+let lines=[];
+let shown="";
+let current=null;
+let refreshTimer=null;
+
+const fmt=x=>Number(x).toLocaleString("en-US",{maximumSignificantDigits:6});
+const usd=x=>(x<0?"-$":"$")+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=x=>(x>=0?"+":"")+(x*100).toFixed(1)+"%";
+const color=x=>x>=0?"green":"red";
+const day=t=>new Date(t*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const cell=(a,b,k="")=>`<div><small>${a}</small><b class="${k}">${b}</b></div>`;
+const none="<p class='muted'>None right now.</p>";
+
+const logo=s=>`<span class="logo">${s[0]}<img src="https://assets.coincap.io/assets/icons/${s.toLowerCase()}@2x.png" alt="" loading="lazy" onerror="this.remove()"></span>`;
+
+const chart=LightweightCharts.createChart($("chart"),{
+  autoSize:true,
+  timeScale:{timeVisible:true},
+  handleScroll:{vertTouchDrag:false}
+});
+
+const candles=chart.addCandlestickSeries();
+
+function theme(){
+  document.body.className=store.dark?"dark":"";
+  document.documentElement.style.setProperty("--main",store.accent||"#4f46e5");
+  document.body.style.fontSize=(store.fontSize||16)+"px";
+
+  chart.applyOptions({
+    layout:{
+      background:{color:store.dark?"#141922":"#ffffff"},
+      textColor:store.dark?"#cbd5e1":"#475569"
+    },
+    grid:{
+      vertLines:{color:store.dark?"#1f2735":"#eef2f7"},
+      horzLines:{color:store.dark?"#1f2735":"#eef2f7"}
+    }
+  });
+}
+
+async function get(path){
+  const r=await fetch(API+path,{cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+
+async function bars(s,interval,limit){
+  return (await get(`klines?symbol=${s}USDT&interval=${interval}&limit=${limit}`))
+    .map(k=>({
+      time:k[0]/1000,
+      open:+k[1],
+      high:+k[2],
+      low:+k[3],
+      close:+k[4]
+    }));
+}
+
+function ema(v,n){
+  const out=[v[0]],k=2/(n+1);
+  for(let i=1;i<v.length;i++) out.push(v[i]*k+out[i-1]*(1-k));
+  return out;
+}
+
+function wilder(v,n){
+  const out=[];
+  let a=v.slice(0,n).reduce((x,y)=>x+y,0)/n;
+  out[n]=a;
+  for(let i=n;i<v.length;i++){
+    a=(a*(n-1)+v[i])/n;
+    out[i+1]=a;
+  }
+  return out;
+}
+
+function analyse(d){
+  const c=d.map(x=>x.close);
+  const diff=c.slice(1).map((x,i)=>x-c[i]);
+  const g=wilder(diff.map(x=>Math.max(x,0)),14);
+  const l=wilder(diff.map(x=>Math.max(-x,0)),14);
+
+  return {
+    a:ema(c,20),
+    b:ema(c,50),
+    rsi:g.map((x,i)=>l[i]===0?100:100-100/(1+x/l[i])),
+    atr:wilder(d.slice(1).map((x,i)=>Math.max(
+      x.high-x.low,
+      Math.abs(x.high-c[i]),
+      Math.abs(x.low-c[i])
+    )),14)
+  };
+}
+
+function direction(d,m,i){
+  const p=d[i].close,r=m.rsi[i];
+  if(m.a[i]>m.b[i]&&p>m.a[i]&&r>50&&r<70) return 1;
+  if(m.a[i]<m.b[i]&&p<m.a[i]&&r<50&&r>30) return -1;
+  return 0;
+}
+
+const word=d=>d===1?"BUY":d===-1?"SELL":"WAIT";
+const tone=d=>d===1?"green":d===-1?"red":"yellow";
+
+function review(all){
+  const d=all.slice(0,-1);
+  const m=analyse(d);
+  const n=d.length-1;
+  const p=all[all.length-1].close;
+  const r=m.rsi[n];
+  const week=p/d[n-6].close-1;
+  const swing=m.atr[n]/p;
+
+  const checks=[
+    [p>=m.b[n],"Above 50-day average","Below 50-day average"],
+    [m.a[n]>=m.b[n],"Trend is up","Trend is down"],
+    [r>30&&r<70,"Momentum is normal",r>=70?"Overheated":"Heavy selling"],
+    [week>-0.1,"No sharp 7-day fall","Fell 10% or more in 7 days"],
+    [p/Math.max(...all.slice(-30).map(x=>x.high))>0.8,"Less than 20% below 30-day high","20% or more below 30-day high"],
+    [swing<0.06,"Moderate price swings","Very large price swings"]
+  ];
+
+  const good=checks.filter(x=>x[0]).length;
+  return {checks,score:Math.round(good/6*100),dir:direction(d,m,n),rsi:r,week,swing};
+}
+
+function candleInfo(x,y){
+  const range=x.high-x.low;
+  const body=Math.abs(x.close-x.open);
+  const up=x.close>x.open;
+  const down=x.close<x.open;
+  const top=x.high-Math.max(x.open,x.close);
+  const low=Math.min(x.open,x.close)-x.low;
+
+  if(!range) return ["No movement","The price did not move."];
+  if(up&&y.close<y.open&&x.open<=y.close&&x.close>=y.open)
+    return ["Bullish engulfing","Buyers took back the previous candle's fall."];
+  if(down&&y.close>y.open&&x.open>=y.close&&x.close<=y.open)
+    return ["Bearish engulfing","Sellers erased the previous candle's rise."];
+  if(body/range<0.1) return ["Doji","Buyers and sellers were nearly equal."];
+  if(low>body*2&&top<body) return ["Long lower wick","Price fell, then recovered."];
+  if(top>body*2&&low<body) return ["Long upper wick","Price rose, then pulled back."];
+  return [up?"Green candle":"Red candle","No special pattern detected."];
+}
+
+function backtest(d,m){
+  const list=[];
+  let bal=1,i=100;
+
+  while(i<d.length-1){
+    const dir=direction(d,m,i);
+    if(!dir){i++;continue}
+
+    const e=d[i+1].open;
+    const stop=e-dir*1.5*m.atr[i];
+    const target=e+dir*3*m.atr[i];
+    let exit=null,j=i+1;
+
+    for(;j<d.length;j++){
+      const x=d[j];
+      if(dir===1?x.low<=stop:x.high>=stop){
+        exit=dir===1?Math.min(stop,x.open):Math.max(stop,x.open);
+        break;
+      }
+      if(dir===1?x.high>=target:x.low<=target){
+        exit=target;
+        break;
+      }
+    }
+
+    if(exit===null) break;
+    const r=dir*(exit/e-1)-2*FEE;
+    bal*=Math.max(0,1+r);
+    list.push({time:d[i+1].time,dir,r});
+    i=j;
+  }
+  return {roi:bal-1,list};
+}
+
+function rows(box,list){
+  $(box).innerHTML=list.map(x=>
+    `<button class="coin" data-coin="${x.s}">
+      ${logo(x.s)}
+      <span class="mid">
+        <b>${x.s}</b>
+        <small>${x.r?"Score "+x.r.score+"%":"Not enough history"}</small>
+      </span>
+      <span class="right">
+        $${fmt(x.price)}
+        <small>
+          <span class="${color(x.change)}">${pct(x.change)}</span>
+          · <b class="${x.r?tone(x.r.dir):""}">${x.r?word(x.r.dir):"NEW"}</b>
+        </small>
+      </span>
+    </button>`
+  ).join("")||none;
+}
+
+function finder(){
+  const q=$("search").value.trim().toUpperCase();
+  const sig=$("fSignal").value;
+  const min=+$("fScore").value;
+  const max=+$("fPrice").value||Infinity;
+  const sc=x=>x.r?x.r.score:-1;
+
+  const sort={
+    vol:(a,b)=>b.vol-a.vol,
+    score:(a,b)=>sc(b)-sc(a),
+    up:(a,b)=>b.change-a.change,
+    down:(a,b)=>a.change-b.change
+  };
+
+  rows("list",Object.values(data).filter(x=>
+    x.s.includes(q)&&x.price<max&&(!min||sc(x)>=min)&&
+    (!sig||(x.r&&word(x.r.dir)===sig))
+  ).sort(sort[$("fSort").value]));
+}
+
+function drawCompare(){
+  const names=Object.keys(data).sort();
+
+  ["c1","c2"].forEach((id,i)=>{
+    const old=$(id).value||["BTC","ETH"][i];
+    $(id).innerHTML=names.map(s=>`<option>${s}</option>`).join("");
+    if(data[old]) $(id).value=old;
+  });
+
+  const a=data[$("c1").value],b=data[$("c2").value];
+  if(!a||!b) return;
+
+  const need=f=>x=>x.r?f(x.r):"-";
+
+  $("table").innerHTML=
+    `<table><tr><th></th><th>${a.s}</th><th>${b.s}</th></tr>`+
+    [
+      ["Price",x=>"$"+fmt(x.price)],
+      ["24 hours",x=>pct(x.change)],
+      ["7 days",need(r=>pct(r.week))],
+      ["Signal",need(r=>word(r.dir))],
+      ["Score",need(r=>r.score+"%")],
+      ["RSI",need(r=>r.rsi.toFixed(1))],
+      ["Daily swing",need(r=>(r.swing*100).toFixed(1)+"%")],
+      ["24h volume",x=>"$"+(x.vol/1e6).toFixed(1)+"M"]
+    ].map(([n,f])=>`<tr><td>${n}</td><td>${f(a)}</td><td>${f(b)}</td></tr>`).join("")+
+    "</table>";
+}
+
+function drawPractice(){
+  const value=t=>t.qty*(data[t.s]?data[t.s].price:t.price)*(1-FEE);
+  const total=store.cash+store.open.reduce((a,t)=>a+value(t),0);
+  const wins=store.closed.filter(t=>t.profit>0).length;
+
+  $("account").innerHTML=
+    cell("Total value",usd(total))+
+    cell("Profit / loss",usd(total-10000),color(total-10000))+
+    cell("Fake cash left",usd(store.cash))+
+    cell("Win rate",store.closed.length?Math.round(wins/store.closed.length*100)+"%":"-");
+
+  $("open").innerHTML=store.open.map(t=>{
+    const p=value(t)-t.cost;
+    return `<div class="coin">
+      ${logo(t.s)}
+      <span class="mid">
+        <b>${t.s}</b>
+        <small>Bought at $${fmt(t.price)} · Stop-loss ${t.stopLossPct||5}% ($${fmt(t.price*(1-(t.stopLossPct||5)/100))})</small>
+        <b class="${color(p)}">${usd(p)} (${pct(p/t.cost)})</b>
+      </span>
+      <button class="btn" data-sell="${t.id}">Sell</button>
+    </div>`;
+  }).join("")||none;
+
+  $("closed").innerHTML=store.closed.slice(0,20).map(t=>
+    `<div class="coin"><span class="mid"><b>${t.s}</b><small>${day(t.time)}</small></span><b class="${color(t.profit)}">${usd(t.profit)}</b></div>`
+  ).join("")||none;
+}
+
+function drawChecks(){
+  const x=data[coin],r=x&&x.r;
+  $("checks").innerHTML=r
+    ?`<b>Score ${r.score}%</b><br>`+r.checks.map(c=>
+      c[0]?`<span class="green">✓</span> ${c[1]}`:`<span class="red">⚠</span> ${c[2]}`
+    ).join("<br>")
+    :"Loading, or not enough history.";
+
+  $("favBtn").textContent=store.favs.includes(coin)?"Remove from favorites":"Add to favorites";
+}
+
+function drawBlue(){
+  const list=BLUE.map(s=>data[s]).filter(x=>x&&x.r).sort((a,b)=>b.r.score-a.r.score);
+  rows("blueUp",list.filter(x=>x.r.checks[0][0]));
+  rows("blueDown",list.filter(x=>!x.r.checks[0][0]));
+}
+
+function draw(){
+  const all=Object.values(data);
+  const ok=all.filter(x=>x.r);
+  const up=all.filter(x=>x.change>=0).length;
+
+  if(all.length){
+    $("market").innerHTML=`<b class="green">${up} rising</b> · <b class="red">${all.length-up} falling</b> in 24 hours`;
+  }
+
+  rows("favs",store.favs.map(s=>data[s]).filter(Boolean));
+  rows("best",ok.filter(x=>x.r.dir===1&&x.r.score===100).sort((a,b)=>b.vol-a.vol).slice(0,5));
+  rows("danger",ok.filter(x=>x.r.score<=50).sort((a,b)=>a.r.score-b.r.score).slice(0,5));
+
+  finder();
+  drawCompare();
+  drawPractice();
+  drawChecks();
+  drawBlue();
+}
+
+async function refresh(){
+  if(busy) return;
+  busy=true;
+
+  try{
+    const keep=new Set([...store.favs,...store.open.map(t=>t.s)]);
+    const top=(await get("ticker/24hr"))
+      .filter(x=>/^[A-Z0-9]+USDT$/.test(x.symbol)&&!SKIP.includes(x.symbol.slice(0,-4))&&Date.now()-x.closeTime<3600000)
+      .sort((a,b)=>b.quoteVolume-a.quoteVolume)
+      .filter((x,i)=>i<100||keep.has(x.symbol.slice(0,-4)));
+
+    const next={};
+
+    for(let i=0;i<top.length;i+=10){
+      await Promise.all(top.slice(i,i+10).map(async t=>{
+        const s=t.symbol.slice(0,-4);
+        const x=next[s]={
+          s,
+          price:+t.lastPrice,
+          change:t.priceChangePercent/100,
+          vol:+t.quoteVolume
+        };
+        try{
+          const h=await bars(s,"1d",200);
+          if(h.length>100) x.r=review(h);
+        }catch(e){}
+      }));
+    }
+
+    data=next;
+    draw();
+
+    $("updated").textContent="Updated "+new Date().toLocaleString();
+
+  }catch(e){
+    $("updated").textContent="Could not update: "+e.message;
+  }
+  busy=false;
+}
+
+function calculate(){
+  if(!current){$("calc").innerHTML="";return}
+
+  const a=Math.max(0,parseFloat($("amount").value)||0);
+  const {p,atr,dir}=current;
+  const up=dir===1?3*atr/p:0.1;
+  const down=dir===1?1.5*atr/p:0.1;
+
+  $("calc").innerHTML=
+    cell("You get about",fmt(a*(1-FEE)/p)+" "+coin)+
+    cell("Live price","$"+fmt(p))+
+    cell(`If price rises ${(up*100).toFixed(1)}%`,usd(a*(up-2*FEE)),color(up-2*FEE))+
+    cell(`If price falls ${(down*100).toFixed(1)}%`,usd(-a*(down+2*FEE)),"red");
+}
+
+async function openCoin(){
+  const id=++request;
+  const key=coin+tf;
+  const isNew=shown!==key;
+
+  if(isNew){
+    shown=key;
+    current=null;
+    $("title").innerHTML=logo(coin)+" <b>"+coin+" / USDT</b>";
+    $("price").textContent="...";
+    ["signal","date","period","buyNote"].forEach(x=>$(x).textContent="");
+    ["levels","past","candle","history"].forEach(x=>$(x).innerHTML="");
+    lines.forEach(l=>candles.removePriceLine(l));
+    lines=[];
+    candles.setData([]);
+    calculate();
+    drawChecks();
+  }
+
+  try{
+    const all=await bars(coin,tf,1000);
+    if(id!==request) return;
+
+    const p=all[all.length-1].close;
+    const places=p<0.01?8:p<10?5:2;
+    $("price").textContent="$"+fmt(p);
+
+    candles.applyOptions({
+      priceFormat:{type:"price",precision:places,minMove:1/10**places}
+    });
+    candles.setData(all);
+
+    if(isNew) chart.timeScale().setVisibleLogicalRange({from:all.length-60,to:all.length+3});
+
+    lines.forEach(l=>candles.removePriceLine(l));
+    lines=[];
+
+    if(all.length<=100){
+      current={p,atr:0,dir:0};
+      calculate();
+      $("signal").textContent="Not enough history";
+      $("signal").className="";
+      return;
+    }
+
+    const d=all.slice(0,-1);
+    const m=analyse(d);
+    const n=d.length-1;
+    const dir=direction(d,m,n);
+    const atr=m.atr[n];
+    const entry=d[n].close;
+
+    current={p,atr,dir};
+    calculate();
+
+    $("signal").textContent=word(dir);
+    $("signal").className=tone(dir);
+    $("date").textContent="Based on the "+tf+" candle opened "+new Date(d[n].time*1000).toLocaleString()+" UTC";
+
+    let html=cell("RSI",m.rsi[n].toFixed(1))+cell("Average swing",(atr/p*100).toFixed(1)+"%");
+
+    if(dir){
+      [
+        ["Entry",entry,"#6366f1",""],
+        ["Stop reference",entry-dir*1.5*atr,"#dc2626","red"],
+        ["Target reference",entry+dir*3*atr,"#16a34a","green"]
+      ].forEach(([title,price,col,k])=>{
+        html+=cell(title,fmt(price),k);
+        lines.push(candles.createPriceLine({price,color:col,title,lineWidth:1}));
+      });
+    }
+
+    $("levels").innerHTML=html;
+    const latest=d[n],previous=d[n-1],c=candleInfo(latest,previous);
+    const candleRange=latest.high-latest.low;
+    const bodyPct=candleRange?Math.abs(latest.close-latest.open)/candleRange*100:0;
+    const upperWick=latest.high-Math.max(latest.open,latest.close);
+    const lowerWick=Math.min(latest.open,latest.close)-latest.low;
+    const candleBias=latest.close>latest.open?"Bullish candle":latest.close<latest.open?"Bearish candle":"Neutral candle";
+    const candleColor=latest.close>latest.open?"green":latest.close<latest.open?"red":"yellow";
+    const context=m.a[n]>m.b[n]?"Short-term average is above long-term average": "Short-term average is below long-term average";
+    $("candle").innerHTML=`<div><b class="${candleColor}">${c[0]}</b><p class="muted">${c[1]}</p></div>
+      <div class="candle-grid">
+        <div class="candle-metric"><small>Current candle</small><b>${candleBias}</b></div>
+        <div class="candle-metric"><small>Body / full range</small><b>${bodyPct.toFixed(1)}%</b></div>
+        <div class="candle-metric"><small>Upper wick</small><b>${fmt(upperWick)}</b></div>
+        <div class="candle-metric"><small>Lower wick</small><b>${fmt(lowerWick)}</b></div>
+        <div class="candle-metric"><small>RSI momentum</small><b>${m.rsi[n].toFixed(1)}</b></div>
+        <div class="candle-metric"><small>Trend context</small><b>${context}</b></div>
+      </div><p class="muted">Educational pattern reading only. A single candle is not a reliable forecast; confirm with volume, trend, timeframe and other context. The newest candle may still be forming.</p>`;
+
+    if(n>101){
+      const b=backtest(d,m);
+      const hold=entry/d[101].open-1;
+      const wins=b.list.filter(x=>x.r>0).length;
+
+      $("past").innerHTML=
+        cell("Simulated ROI",b.list.length?pct(b.roi):"-",color(b.roi))+
+        cell("Just holding",pct(hold),color(hold))+
+        cell("Win rate",b.list.length?Math.round(wins/b.list.length*100)+"%":"-")+
+        cell("Trades",b.list.length);
+
+      $("period").textContent=day(d[101].time)+" to "+day(d[n].time)+". Historical simulation, not a prediction.";
+
+      $("history").innerHTML=b.list.slice(-10).reverse().map(x=>
+        `<div class="coin"><span class="mid"><b class="${tone(x.dir)}">${word(x.dir)}</b><small>${day(x.time)}</small></span><b class="${color(x.r)}">${x.r>0?"WIN":"LOSS"} ${pct(x.r)}</b></div>`
+      ).join("")||none;
+    }
+  }catch(e){
+    if(id===request){
+      $("signal").textContent="NO DATA: "+e.message;
+      $("signal").className="red";
+      shown="";
+    }
+  }
+}
+
+const livePrice=async s=>+(await get("ticker/price?symbol="+s+"USDT")).price;
+
+async function practiceBuy(){
+  if(buying) return;
+  const s=coin;
+  const cost=parseFloat($("amount").value)||0;
+
+  if(cost<=0||cost>store.cash){
+    $("buyNote").textContent="Enter an amount up to "+usd(store.cash);
+    return;
+  }
+
+  buying=true;
+  try{
+    const price=await livePrice(s);
+    store.cash-=cost;
+    store.open.unshift({
+      id:Date.now(),s,price,cost,qty:cost*(1-FEE)/price,stopLossPct:store.stopLossPct||5
+    });
+    save();
+    drawPractice();
+    $("buyNote").textContent="Practice purchase recorded using fake money.";
+  }catch(e){
+    $("buyNote").textContent="Could not get a price. Try again.";
+  }
+  buying=false;
+}
+
+async function closePracticeTrade(t, exitPrice, reason){
+  if(!store.open.includes(t)) return;
+  const got=t.qty*exitPrice*(1-FEE);
+  store.open=store.open.filter(x=>x!==t);
+  store.cash+=got;
+  store.closed.unshift({s:t.s,profit:got-t.cost,time:Date.now()/1000,reason:reason||"Manual practice close"});
+  save();
+  drawPractice();
+}
+
+async function practiceSell(id){
+  const t=store.open.find(x=>x.id===id);
+  if(!t) return;
+  try{
+    const price=await livePrice(t.s);
+    await closePracticeTrade(t,price,"Manual practice close");
+  }catch(e){alert("Could not get a price. Try again.")}
+}
+
+let checkingStops=false;
+async function checkPracticeStops(){
+  if(checkingStops || !store.open.length) return;
+  checkingStops=true;
+  try{
+    for(const t of [...store.open]){
+      const price=await livePrice(t.s);
+      const pct=t.stopLossPct||store.stopLossPct||5;
+      const stop=t.price*(1-pct/100);
+      if(price<=stop){
+        await closePracticeTrade(t,price,"Automatic simulated stop-loss");
+      }
+    }
+  }catch(e){ /* retry on next market refresh */ }
+  finally{checkingStops=false;}
+}
+
+function show(name){
+  tab=name;
+  ["home","coins","detail","practice","compare","settings","admin"].forEach(x=>{
+    $(x).hidden=x!==tab;
+  });
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.className=b.dataset.tab===tab?"on":"";
+  });
+
+  scrollTo(0,0);
+  if(tab==="detail") openCoin();
+  if(tab==="settings") drawSettings();
+  if(tab==="admin") checkAdminAccess(window.accountAuth && window.accountAuth.currentUser);
+}
+
+/* ADMIN ACCESS CHECK — Firestore document ID must equal the signed-in user's UID. */
+async function checkAdminAccess(user){
+  const nav=document.getElementById("adminNavBtn");
+  const openAdminButton=document.getElementById("openAdminDashboardBtn");
+  const status=document.getElementById("adminStatus");
+  const message=document.getElementById("adminMessage");
+  const settingsStatus=document.getElementById("settingsAdminStatus");
+  const settingsUid=document.getElementById("settingsAdminUid");
+  const settingsMessage=document.getElementById("settingsAdminMessage");
+  const setStatus=(text)=>{ if(status) status.textContent=text; if(settingsStatus) settingsStatus.textContent=text; };
+  const setMessage=(text)=>{ if(message) message.textContent=text; if(settingsMessage) settingsMessage.textContent=text; };
+  if(!nav || !status) return false;
+  nav.hidden=true;
+  if(openAdminButton) openAdminButton.hidden=true;
+  if(!user){ setStatus("Not signed in"); setMessage("Please sign in first."); if(settingsUid) settingsUid.textContent="-"; return false; }
+  document.getElementById("adminEmail").textContent=user.email || "-";
+  document.getElementById("adminUid").textContent=user.uid;
+  if(settingsUid) settingsUid.textContent=user.uid;
+  setStatus("Checking...");
+  setMessage("");
+  try{
+    if(!firebase.firestore){ throw new Error("Firestore SDK did not load. Refresh the page and try again."); }
+    const db=firebase.firestore();
+    const snap=await db.collection("admins").doc(user.uid).get();
+    const allowed=snap.exists && snap.data() && snap.data().role==="admin";
+    setStatus(allowed ? "Administrator verified" : "No administrator permission");
+    if(allowed){
+      nav.hidden=false;
+      if(openAdminButton) openAdminButton.hidden=false;
+    }
+    setMessage(allowed ? "Your admin access is active. Use OPEN ADMIN DASHBOARD below, or Admin in the bottom menu." : "Firestore found no matching admins document with role set to the string admin.");
+    return !!allowed;
+  }catch(e){
+    setStatus("Could not verify access");
+    setMessage(e.message || "Firestore access check failed.");
+    return false;
+  }
+}
+document.getElementById("adminRefreshBtn").addEventListener("click",()=>checkAdminAccess(window.accountAuth && window.accountAuth.currentUser));
+document.getElementById("settingsAdminCheck").addEventListener("click",()=>checkAdminAccess(window.accountAuth && window.accountAuth.currentUser));
+
+/* SETTINGS */
+
+function drawSettings(){
+  const auth=window.accountAuth;
+  const user=auth&&auth.currentUser;
+
+  $("profileName").textContent=user&&user.displayName?user.displayName:"No profile name set";
+  $("profileEmail").textContent=user?user.email:"Not signed in";
+  $("profileVerified").textContent=user&&user.emailVerified?"Verified":"Not verified";
+  $("profileCreated").textContent=user&&user.metadata.creationTime?new Date(user.metadata.creationTime).toLocaleDateString():"-";
+
+  $("settingTheme").value=store.dark?"dark":"light";
+  $("settingAccent").value=store.accent||"#4f46e5";
+  $("settingFont").value=String(store.fontSize||16);
+  $("settingTf").value=store.defaultTf||"1d";
+  $("settingRefresh").value=String(store.refreshMs||60000);
+  $("practiceStopLoss").value=String(store.stopLossPct||5);
+
+  $("settingsPracticeBalance").innerHTML=
+    "<b>Fake cash: "+usd(store.cash)+"</b>"+
+    "<br><small>Open trades: "+store.open.length+"</small>"+
+    "<br><small>Closed trades: "+store.closed.length+"</small>";
+}
+
+$("saveSettingsBtn").onclick=()=>{
+  store.dark=$("settingTheme").value==="dark";
+  store.accent=$("settingAccent").value;
+  store.fontSize=+$("settingFont").value;
+  store.defaultTf=$("settingTf").value;
+  store.refreshMs=+$("settingRefresh").value;
+  store.stopLossPct=+$("practiceStopLoss").value;
+
+  tf=store.defaultTf;
+  save();
+  theme();
+  setRefreshTimer();
+
+  $("settingsMessage").textContent="Your preferences have been saved.";
+  if(tab==="detail") openCoin();
+};
+
+$("resetPasswordBtn").onclick=async()=>{
+  const auth=window.accountAuth;
+  const user=auth&&auth.currentUser;
+
+  if(!user||!user.email){
+    $("securityMessage").textContent="No signed-in account found.";
+    return;
+  }
+
+  try{
+    await auth.sendPasswordResetEmail(user.email);
+    $("securityMessage").textContent="Password reset email sent to "+user.email;
+  }catch(e){$("securityMessage").textContent=e.message}
+};
+
+$("logoutBtn").onclick=async()=>{
+  const auth=window.accountAuth;
+  if(!auth) return;
+
+  if(confirm("Are you sure you want to log out?")){
+    try{await auth.signOut()}
+    catch(e){$("securityMessage").textContent=e.message}
+  }
+};
+
+$("practiceResetFromSettings").onclick=()=>{
+  if(confirm("Reset your practice account to $10,000 fake money?")){
+    store.cash=10000;
+    store.open=[];
+    store.closed=[];
+    save();
+    drawPractice();
+    drawSettings();
+  }
+};
+
+$("resetPrefsBtn").onclick=()=>{
+  if(confirm("Reset appearance and market preferences?")){
+    store.dark=false;
+    store.accent="#4f46e5";
+    store.fontSize=16;
+    store.defaultTf="1d";
+    store.refreshMs=60000;
+    tf="1d";
+    save();
+    theme();
+    setRefreshTimer();
+    drawSettings();
+  }
+};
+
+$("exportBtn").onclick=()=>{
+  const preferences={
+    dark:store.dark,
+    accent:store.accent,
+    fontSize:store.fontSize,
+    defaultTf:store.defaultTf,
+    refreshMs:store.refreshMs
+  };
+
+  const blob=new Blob([JSON.stringify(preferences,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="crypto-signals-preferences.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+$("importFile").onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file) return;
+
+  try{
+    const imported=JSON.parse(await file.text());
+    const validTf=["1h","4h","1d","1w"];
+    const validRefresh=[30000,60000,120000,300000];
+    const validAccent=["#4f46e5","#2563eb","#059669","#7c3aed","#e11d48"];
+
+    if(
+      typeof imported.dark!=="boolean"||
+      !validAccent.includes(imported.accent)||
+      ![14,16,18].includes(imported.fontSize)||
+      !validTf.includes(imported.defaultTf)||
+      !validRefresh.includes(imported.refreshMs)
+    ) throw new Error("Invalid preferences file.");
+
+    store.dark=imported.dark;
+    store.accent=imported.accent;
+    store.fontSize=imported.fontSize;
+    store.defaultTf=imported.defaultTf;
+    store.refreshMs=imported.refreshMs;
+    tf=store.defaultTf;
+
+    save();
+    theme();
+    setRefreshTimer();
+    drawSettings();
+    $("settingsMessage").textContent="Preferences imported successfully.";
+  }catch(err){
+    alert("Could not import file: "+err.message);
+  }
+
+  e.target.value="";
+};
+
+/* NAVIGATION AND BUTTONS */
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(!b) return;
+
+  if(b.dataset.coin){
+    coin=b.dataset.coin;
+    show("detail");
+  }else if(b.dataset.tab){
+    show(b.dataset.tab);
+  }else if(b.dataset.sell){
+    practiceSell(+b.dataset.sell);
+  }else if(b.dataset.tf){
+    tf=b.dataset.tf;
+    [...$("tfs").children].forEach(x=>x.className=x===b?"on":"");
+    openCoin();
+  }
+});
+
+$("theme").onclick=()=>{
+  store.dark=!store.dark;
+  save();
+  theme();
+  if($("settingTheme")) $("settingTheme").value=store.dark?"dark":"light";
+};
+
+$("settingTheme").onchange=()=>{store.dark=$("settingTheme").value==="dark";save();theme();};
+$("settingAccent").onchange=()=>{store.accent=$("settingAccent").value;save();theme();};
+$("settingFont").onchange=()=>{store.fontSize=+$("settingFont").value;save();theme();};
+$("practiceStopLoss").onchange=()=>{store.stopLossPct=+$ ("practiceStopLoss").value;save();};
+
+$("favBtn").onclick=()=>{
+  store.favs=store.favs.includes(coin)
+    ?store.favs.filter(s=>s!==coin)
+    :[...store.favs,coin];
+  save();
+  draw();
+};
+
+$("buy").onclick=practiceBuy;
+
+$("reset").onclick=()=>{
+  if(confirm("Delete all practice trades and start again with $10,000 fake money?")){
+    store.cash=10000;
+    store.open=[];
+    store.closed=[];
+    save();
+    drawPractice();
+  }
+};
+
+["search","fSignal","fScore","fPrice","fSort"].forEach(id=>{
+  $(id).oninput=finder;
+});
+
+["c1","c2"].forEach(id=>$(id).onchange=drawCompare);
+$("amount").oninput=calculate;
+
+function update(){
+  refresh();
+  checkPracticeStops();
+  if(tab==="detail") openCoin();
+}
+
+function setRefreshTimer(){
+  clearInterval(refreshTimer);
+  refreshTimer=setInterval(update,store.refreshMs||60000);
+}
+
+theme();
+draw();
+update();
+setRefreshTimer();
+
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden) update();
+});
+</script>
+
+</body>
+</html>
