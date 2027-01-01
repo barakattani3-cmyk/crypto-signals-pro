@@ -588,6 +588,7 @@ footer{opacity:.8}
     <div class="settings-row"><small>Signed-in UID</small><small id="settingsAdminUid" style="overflow-wrap:anywhere">-</small></div>
     <p id="settingsAdminMessage" class="settings-status" aria-live="polite">Sign in, then refresh this check.</p>
     <button class="btn" id="settingsAdminCheck" type="button">CHECK ADMIN ACCESS</button>
+    <button class="btn" id="openAdminDashboardBtn" data-tab="admin" type="button" hidden style="margin-top:12px;width:100%;">OPEN ADMIN DASHBOARD</button>
   </div>
 
   <div class="settings-card">
@@ -1437,6 +1438,7 @@ function show(name){
 /* ADMIN ACCESS CHECK — Firestore document ID must equal the signed-in user's UID. */
 async function checkAdminAccess(user){
   const nav=document.getElementById("adminNavBtn");
+  const openAdminButton=document.getElementById("openAdminDashboardBtn");
   const status=document.getElementById("adminStatus");
   const message=document.getElementById("adminMessage");
   const settingsStatus=document.getElementById("settingsAdminStatus");
@@ -1446,6 +1448,7 @@ async function checkAdminAccess(user){
   const setMessage=(text)=>{ if(message) message.textContent=text; if(settingsMessage) settingsMessage.textContent=text; };
   if(!nav || !status) return false;
   nav.hidden=true;
+  if(openAdminButton) openAdminButton.hidden=true;
   if(!user){ setStatus("Not signed in"); setMessage("Please sign in first."); if(settingsUid) settingsUid.textContent="-"; return false; }
   document.getElementById("adminEmail").textContent=user.email || "-";
   document.getElementById("adminUid").textContent=user.uid;
@@ -1458,8 +1461,11 @@ async function checkAdminAccess(user){
     const snap=await db.collection("admins").doc(user.uid).get();
     const allowed=snap.exists && snap.data() && snap.data().role==="admin";
     setStatus(allowed ? "Administrator verified" : "No administrator permission");
-    if(allowed){ nav.hidden=false; }
-    setMessage(allowed ? "Your admin access is active. The Admin button should now appear." : "Firestore found no matching admins document with role set to the string admin.");
+    if(allowed){
+      nav.hidden=false;
+      if(openAdminButton) openAdminButton.hidden=false;
+    }
+    setMessage(allowed ? "Your admin access is active. Use OPEN ADMIN DASHBOARD below, or Admin in the bottom menu." : "Firestore found no matching admins document with role set to the string admin.");
     return !!allowed;
   }catch(e){
     setStatus("Could not verify access");
